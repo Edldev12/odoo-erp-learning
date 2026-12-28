@@ -1,3 +1,4 @@
+
 from odoo import models, fields
 
 
@@ -14,9 +15,13 @@ class Student(models.Model):
         copy=False
     )
 
+    department_id = fields.Many2one(
+        'school.department',
+        string='Department'
+    )
+
     email = fields.Char(string='Email')
     age = fields.Integer(string='Age')
-    department = fields.Char(string='Department')
     active = fields.Boolean(string='Active', default=True)
 
     _sql_constraints = [
