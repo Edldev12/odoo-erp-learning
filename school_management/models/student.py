@@ -42,3 +42,24 @@ class Student(models.Model):
     def _onchange_name(self):
         if self.name == 'Dawit Bekele':
             self.age = 22
+
+    def practice_recordset_operations(self):
+        students = self.search([])
+
+        # Find students older than 20
+        older_students = students.filtered(
+            lambda student: student.age > 20
+        )
+
+        # Get student names
+        student_names = older_students.mapped('name')
+
+        # Sort students by age
+        sorted_students = older_students.sorted(
+            key=lambda student: student.age
+        )
+
+        return {
+            'names': student_names,
+            'sorted_names': sorted_students.mapped('name'),
+        }
