@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class Student(models.Model):
@@ -37,3 +37,8 @@ class Student(models.Model):
             'Student ID must be unique!'
         )
     ]
+
+    @api.onchange('name')
+    def _onchange_name(self):
+        if self.name == 'Dawit Bekele':
+            self.age = 22
