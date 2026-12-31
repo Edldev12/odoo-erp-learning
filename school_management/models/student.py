@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 
 class Student(models.Model):
@@ -30,13 +31,25 @@ class Student(models.Model):
         default=True
     )
 
-    _sql_constraints = [
-        (
-            'student_id_unique',
-            'UNIQUE(student_id)',
-            'Student ID must be unique!'
-        )
-    ]
+    # SQL constraints (Odoo 19)
+    _student_id_unique = models.Constraint(
+        'UNIQUE(student_id)',
+        'Student ID must be unique!'
+    )
+
+    _age_positive = models.Constraint(
+        'CHECK(age > 0)',
+        'Student age must be greater than zero!'
+    )
+
+    # Python constraint
+    @api.constrains('age')
+    def _check_student_age(self):
+        for record in self:
+            if record.age < 18:
+                raise ValidationError(
+                    'Student must be at least 18 years old.'
+                )
 
     @api.onchange('name')
     def _onchange_name(self):
@@ -46,15 +59,12 @@ class Student(models.Model):
     def practice_recordset_operations(self):
         students = self.search([])
 
-        # Find students older than 20
         older_students = students.filtered(
             lambda student: student.age > 20
         )
 
-        # Get student names
         student_names = older_students.mapped('name')
 
-        # Sort students by age
         sorted_students = older_students.sorted(
             key=lambda student: student.age
         )
@@ -63,20 +73,16 @@ class Student(models.Model):
             'names': student_names,
             'sorted_names': sorted_students.mapped('name'),
         }
-    def practice_final_assessment(self):
-        # Get all students
 
+    def practice_final_assessment(self):
         students = self.search([])
 
-        # Find students older than 20
         older_students = students.filtered(
             lambda student: student.age > 20
         )
 
-        # Extract student names
         student_names = older_students.mapped('name')
 
-        # Sort by age in descending order
         sorted_students = older_students.sorted(
             key=lambda student: student.age,
             reverse=True
