@@ -1,5 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_school_student_user,school.student user,model_school_student,base.group_user,1,1,1,1
+access_school_student_admin,school.student.admin,model_school_student,base.group_system,1,1,1,1
+access_school_student_teacher,school.student.teacher,model_school_student,school_management.group_school_teacher,1,1,0,0
 access_school_department_user,school.department user,model_school_department,base.group_user,1,1,1,1
 access_school_student_advanced_user,school.student.advanced user,model_school_student_advanced,base.group_user,1,1,1,1
 access_school_student_card_user,school.student.card user,model_school_student_card,base.group_user,1,1,1,1
