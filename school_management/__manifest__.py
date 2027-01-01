@@ -17,6 +17,7 @@
     'data': [
     'security/security.xml',
     'security/ir.model.access.csv',
+    'views/res_users_views.xml',
     'views/student_views.xml',
     'views/department_views.xml',
     'views/menu_views.xml',

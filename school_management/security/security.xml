@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Teacher security group -->
     <record id="group_school_teacher" model="res.groups">
         <field name="name">School Teacher</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Teachers can only access students in their department -->
+    <record id="rule_school_student_teacher_department" model="ir.rule">
+        <field name="name">Teachers: Students in Their Department</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+        <field name="domain_force">[('id', '=', 0)] if not user.school_department_id else [('department_id', '=', user.school_department_id.id)]</field>
     </record>
 </odoo>

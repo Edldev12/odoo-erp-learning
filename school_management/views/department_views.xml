@@ -24,7 +24,7 @@
                     </group>
 
                     <notebook>
-                        <page string="Students">
+                        <page string="Students" groups="base.group_system">
                             <field name="student_ids">
                                 <list>
                                     <field name="name"/>
